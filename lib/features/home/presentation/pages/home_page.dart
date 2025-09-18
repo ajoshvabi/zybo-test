@@ -155,6 +155,7 @@ class _HomePageState extends State<HomePage> {
                                   color: AppColors.headingColor,
                                 ),
                               ),
+                              Gap(8.h),
                               if (productsToShow.isEmpty && isSearching)
                                 Center(
                                   child: Padding(

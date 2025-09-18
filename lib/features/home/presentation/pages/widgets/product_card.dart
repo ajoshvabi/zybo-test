@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,16 +26,15 @@ class ProductCard extends StatelessWidget {
                 Center(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.network(
-                      product.featuredImage,
+                    child: CachedNetworkImage(
+                      imageUrl: product.featuredImage,
                       height: 130.h,
                       width: 163.w,
                       fit: BoxFit.fitHeight,
-                      errorBuilder: (context, error, stackTrace) {
+                      errorWidget: (context, url, error) {
                         return Container(
                           width: 163.w,
                           height: 130.h,
-
                           decoration: BoxDecoration(
                             color: AppColors.grayColor,
                             borderRadius: BorderRadius.circular(8.r),
@@ -72,12 +72,13 @@ class ProductCard extends StatelessWidget {
                       log("add/remove ${product.id}");
                       // Dispatch the AddRemoveWishlist event
                       context.read<HomeBloc>().add(
-                            AddRemoveWishlist(productId: product.id),
-                          );
-
+                        AddRemoveWishlist(productId: product.id),
+                      );
                     },
                     child: Icon(
-                      product.inWishlist ? Icons.favorite : Icons.favorite_border,
+                      product.inWishlist
+                          ? Icons.favorite
+                          : Icons.favorite_border,
                       color: AppColors.activeHeartColor,
                       size: 22.sp,
                     ),
