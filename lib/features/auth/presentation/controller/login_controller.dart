@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/auth_bloc.dart';
 
 class LoginController {
-  final phoneNumberCtrl = TextEditingController(text: "12345678");
+  final phoneNumberCtrl = TextEditingController();
 
 
   void dispose() {

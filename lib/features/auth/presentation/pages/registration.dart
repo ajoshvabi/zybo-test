@@ -106,15 +106,7 @@ class _RegistrationPagePageState extends State<RegistrationPage> {
                         controller: controller.fullNameCtrl,
                         decoration: InputDecoration(hintText: 'Enter Full Name'),
                       ),
-                      Gap(10.h),
-                      Text(
-                        "Phone Number: +91-${widget.phoneNumber}",
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.primaryBlack,
-                        ),
-                      ),
+                    
                       Gap(27.h),
                       Row(
                         children: [
